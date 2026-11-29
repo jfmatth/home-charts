@@ -1,6 +1,6 @@
 nfs:
-  server: 192.168.100.55
-  path: /mnt/juicefs/omnihome
+  server: 192.168.100.50
+  path: /mnt/juicefs/talos
 
 storageClass:
   name: nfs
