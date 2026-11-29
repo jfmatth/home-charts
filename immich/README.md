@@ -43,9 +43,9 @@ https://github.com/simulot/immich-go/blob/main/docs/examples.md#server-migration
 
 ```
 immich-go upload from-immich `
-  --from-server=https//photos.3756home.org `
+  --from-server=https://photos.3756home.org `
   --from-api-key=old-api-key `
-  --server=http://pics.3756home.org `
+  --server=http://pics.192.168.100.141.nip.io `
   --api-key=new-api-key `
   --concurrent-tasks=1
 ```
