@@ -9,13 +9,6 @@ https://github.com/itzg/minecraft-server-charts
 Need to enable the experimental channel in Traefik, which should be done when installing Traefik helm chart
 https://doc.traefik.io/traefik/reference/routing-configuration/kubernetes/gateway-api/#tcp
 
-### Patch controlplanes to allow nodeport ranges for Minecraft
-https://oneuptime.com/blog/post/2026-03-03-configure-nodeport-range-in-talos-linux/view
-
-from talos folder and for each controlplane node
-```
-talosctl -n <CONTROLPLANE_IP> patch machineconfig --patch @talos-noderange-patch.yaml
-```
 
 ## ITZG Charts for Minecraft
 DAMM, this guy makes everything!
@@ -26,7 +19,7 @@ kubectl apply -f minecraft-namespace.yaml
 
 ### Install mc-router
 ```
-helm install mc-router itzg/mc-router -f mcrouter-values.yaml
+helm install mc-router itzg/mc-router -f mcrouter-values.yaml -n minecraft
 ```
 
 ### Add TCPRoute for mc-router
@@ -39,9 +32,9 @@ k apply -f minecraft-tcproute.yaml
 helm install minecraft `
   --set minecraftServer.eula=true `
   -f minecraft-values.yaml `
+  -n minecraft `
   itzg/minecraft
 ```
-
 
 ## Unifi port / hairpin changes
 
@@ -49,8 +42,6 @@ helm install minecraft `
 ```
 minecraft.3756home.org -> edge.3756home.org
 ```
-
-
 
 
 
