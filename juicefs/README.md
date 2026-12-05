@@ -130,23 +130,23 @@ If no errors, proceed
 JuiceFS integrates using openmetrics.  
 
 - Create the juicefs openmetrics file  
-```sudo nano /etc/datadog-agent/conf.d/openmetrics.d/juicefs.conf```
+```sudo nano /etc/datadog-agent/conf.d/openmetrics.d/juicefs.yaml```
 
 ```
-init_config:
-  use_openmetrics: true
+  init_config:
+    use_openmetrics: true
 
-instances:
-  - openmetrics_endpoint: "http://localhost:9567/metrics"
-    namespace: juicefs
+  instances:
+    - openmetrics_endpoint: "http://localhost:9567/metrics"
+      namespace: juicefs
 
-    enable_histograms: true
-    collect_histogram_buckets: true
-    tags:
-      - exporter:juicefs
+      enable_histograms: true
+      collect_histogram_buckets: true
+      tags:
+        - exporter:juicefs
 
-    metrics:
-      - .*
+      metrics:
+        - .*
 ```
 - Restart the datadog agent
 ```
