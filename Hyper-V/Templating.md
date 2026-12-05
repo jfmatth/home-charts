@@ -16,8 +16,6 @@ Use Hyper-V on laptops or servers to build VM labs
 
 - Install Windows 2025 and sysprep
     - Desktop (not Core, yet)
-    - Install Powershell 7 ONLY via install .EXE, winget will break it  
-        [Releases](https://github.com/PowerShell/PowerShell/releases)
     - Fully Patch the box
     - Reboot
     - Sysprep  
