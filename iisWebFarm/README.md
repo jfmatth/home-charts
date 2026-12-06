@@ -40,6 +40,20 @@ https://learn.microsoft.com/en-us/iis/web-hosting/scenario-build-a-web-farm-with
 
     Install-WindowsUpdate -MicrosoftUpdate -AcceptAll -AutoReboot
     ```
+- Reboot if necessary
+- Install IIS per page https://learn.microsoft.com/en-us/iis/web-hosting/scenario-build-a-web-farm-with-iis-servers/configuring-step-1-install-iis-web-farm-infrastructure
+    ```
+    Install-WindowsFeature `
+        -Name Web-Server,Web-WebServer,Web-Security,Web-CertProvider `
+        -IncludeManagementTools
+    ```
+- Validate by browser
+    ```
+    http://localhost
+    ```
+- Install ARR
+    https://go.microsoft.com/fwlink/?LinkID=615136
+
 
 #### IIS-WEB01
 - Administrator / password
@@ -52,3 +66,15 @@ https://learn.microsoft.com/en-us/iis/web-hosting/scenario-build-a-web-farm-with
     winget upgrade --all
     ```
 - Reboot
+- Windows Update
+    ```
+    Install-Module PSWindowsUpdate -Force
+    Import-Module PSWindowsUpdate
+
+    Install-WindowsUpdate -MicrosoftUpdate -AcceptAll -AutoReboot
+    ```
+- Reboot if necessary
+- Install IIS
+    ```
+    Install-WindowsFeature Web-Server -IncludeManagementTools
+    ```
