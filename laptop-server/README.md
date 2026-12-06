@@ -1,6 +1,7 @@
-# Run a laptop as my DC
+# Run a laptop as my DataCenter
 
 ## Ubuntu 26.04
+
 - Disable services I don't need
     ```
     sudo systemctl disable ModemManager.service multipathd.service wpa_supplicant.service --now
@@ -96,7 +97,7 @@
     sudo unattended-upgrades --dry-run --debug
     ```
 
-## JuiceFS
+### JuiceFS
 - Install  
     https://juicefs.com/docs/community/getting-started/installation/
     ```
@@ -111,16 +112,68 @@
 - Use juicefs fstab option instead of systemd stuff
 
 
-## Datadog install
+### Datadog install
 - See Datadog folder
 - Turn on logging
 - Turn on container logging
 
 
-## Laptop firmware updates (just in case)
+### Laptop firmware updates (just in case)
 - Updates
     ```
     sudo fwupdmgr refresh --force
     sudo fwupdmgr get-updates
     sudo fwupdmgr update
     ```
+## K3s et al
+- Create a config.yaml file
+    ```
+    sudo mkdir -p /etc/rancher/k3s
+    sudo nano /etc/rancher/k3s/config.yaml
+    ```
+    ```
+    disable:
+    - local-storage
+    - metrics-server
+    - traefik
+
+    write-kubeconfig-mode: "0644"
+    write-kubeconfig: "/home/jfmatth/.kube/config"
+
+    tls-san:
+    - "k8s.3756home.org"
+    ```
+
+- Install
+    ```
+    curl -sfL https://get.k3s.io | sh -
+    ```
+
+- Grab kubeconfig file from ``~/.kube/config``
+
+
+###  Traefik Gateway API (by k3s standards)
+https://docs.k3s.io/networking/networking-services#gateway-api
+
+- Gateway CRDs  
+    These should have been installed by K3s and will conflict with the normal install
+
+- Traefik helm chart
+    ```
+    helm repo add traefik https://traefik.github.io/charts
+    helm repo update
+
+    kubectl apply -f traefik-namespace.yaml
+    helm install traefik traefik/traefik -f traefik-values.yaml -n traefik
+    kubectl apply -f traefik-gateway.yaml
+    ```
+
+### Datadog for K8s
+- Update helm cache first
+```
+helm repo update
+```
+
+- Datadog Operator
+https://us5.datadoghq.com/fleet/install-agent/latest?platform=kubernetes
+
