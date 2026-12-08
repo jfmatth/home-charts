@@ -177,3 +177,13 @@ helm repo update
 - Datadog Operator
 https://us5.datadoghq.com/fleet/install-agent/latest?platform=kubernetes
 
+
+### NFS Storage Class
+```
+helm repo add nfs-subdir-external-provisioner https://kubernetes-sigs.github.io/nfs-subdir-external-provisioner/
+helm repo update
+helm install nfs-storage nfs-subdir-external-provisioner/nfs-subdir-external-provisioner --namespace kube-system -f nfs.yaml
+```
+
+### CloudnativePG
+See Folder
