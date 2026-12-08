@@ -1,0 +1,9 @@
+nfs:
+  server: 192.168.100.50
+  path: /mnt/juicefs/laptop
+
+storageClass:
+  name: nfs
+  defaultClass: true
+  archiveOnDelete: false
+  reclaimPolicy: Retain
