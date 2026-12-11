@@ -22,7 +22,7 @@ The article uses the Shared network content
     - IIS-CA
 
 - Update all sources and Powershell
-    On the update all, the UI.Xaml hangs and a reboot and restart will fix that.  
+    On the update all, when the install hangs at 2%, reboot and start over.  
     ```
     winget update --all
     winget install microsoft.powershell
