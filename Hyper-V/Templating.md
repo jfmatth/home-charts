@@ -12,7 +12,7 @@ Use Hyper-V on laptops or servers to build VM labs
 - Create a new VM for Windows 2025
     - CPU / Memory / Default Switch
     - New Hard disk
-    - Attach Windows Server ISO to VM
+    - Attach VHD to VM
 
 - Boot / Patch / Syspret
     - Desktop (not Core, yet)
@@ -30,9 +30,9 @@ Use Hyper-V on laptops or servers to build VM labs
         - Source disk from above
         - Differencing
     - New Virtual Machine
-        - Use the HD from above as the disk, do you do new
+        - Use the HD from above as the disk, **do you do new**
     - Boot new VM, should come up in sysprep'd mode, i.e. new server
-
+    - Done - Maybe checkpoint after install?
 
 ## Issues with NIC names
 If you change the switch the VM is connected to for the new VM, it may create a new NIC name i.e. ethernet 2 vs ethernet
