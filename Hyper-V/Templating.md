@@ -32,6 +32,12 @@ Use Hyper-V on laptops or servers to build VM labs
     - New Virtual Machine
         - Use the HD from above as the disk, **do you do new**
     - Boot new VM, should come up in sysprep'd mode, i.e. new server
+    - Update all sources and Powershell
+        ```
+        winget update --all --source winget
+        winget install --id Microsoft.PowerShell --source winget
+
+        ```        
     - Done - Maybe checkpoint after install?
 
 ## Issues with NIC names
