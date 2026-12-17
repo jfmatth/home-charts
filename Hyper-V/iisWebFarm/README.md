@@ -22,64 +22,69 @@ The article uses the Shared network content
     - IIS-CA
 
 - Update all sources and Powershell
-    On the update all, when the install hangs at 2%, reboot and start over.  
     ```
-    winget update --all
-    winget install microsoft.powershell
+    winget update --all --source winget
+    winget install --id Microsoft.PowerShell --source winget
+
     ```
 
 #### IIS-ARR
-- Install IIS and others...
+- Rename computer
+    ```
+    Rename-Computer -NewName "ARR01"    
+    ```
+
+- Install ARR
+This will auto install IIS and other necessary items
+    ```
+    winget install microsoft.iis.applicationrequestrouting --source winget
+    ```
+
+#### IIS-Web01/02
+- Rename computer
+    ```
+    Rename-Computer -NewName "IIS01"    
+    ```
+
+- Install IIS and management tools
     ```
     Install-WindowsFeature `
         -Name Web-Server `
         -IncludeManagementTools
     ```
 
-- Install ARR
+- Install common IIS features for ASP.NET applications
     ```
-    winget install microsoft.iis.applicationrequestrouting --source winget
+    $Features = @(
+        "Web-Default-Doc",
+        "Web-Static-Content",
+        "Web-Http-Errors",
+        "Web-Http-Logging",
+        "Web-Request-Monitor",
+        "Web-Stat-Compression",
+        "Web-Filtering",
+        "Web-Windows-Auth",
+        "Web-Net-Ext45",
+        "Web-Asp-Net45",
+        "Web-ISAPI-Ext",
+        "Web-ISAPI-Filter",
+        "Web-Mgmt-Console"
+    )
+    Install-WindowsFeature -Name $Features
+
+    ```
+#### FS-01
+- Rename computer
+    ```
+    Rename-Computer -NewName "FS01"
     ```
 
-#### IIS-Web01/02
-```
-# Install IIS and management tools
-Install-WindowsFeature `
-    -Name Web-Server `
-    -IncludeManagementTools
+- Install File Server
+    ```
+    Install-WindowsFeature -Name FS-FileServer -IncludeManagementTools
+    ```
 
-# Install common IIS features for ASP.NET applications
-$Features = @(
-    "Web-Default-Doc",
-    "Web-Static-Content",
-    "Web-Http-Errors",
-    "Web-Http-Logging",
-    "Web-Request-Monitor",
-    "Web-Stat-Compression",
-    "Web-Filtering",
-    "Web-Windows-Auth",
-    "Web-Net-Ext45",
-    "Web-Asp-Net45",
-    "Web-ISAPI-Ext",
-    "Web-ISAPI-Filter",
-    "Web-Mgmt-Console"
-)
-
-Install-WindowsFeature -Name $Features
-
-# Verify installation
-Get-WindowsFeature |
-    Where-Object {
-        $_.Name -in $Features
-    }
-
-# Start IIS
-Start-Service W3SVC
-
-# Validate HTTP response
-Invoke-WebRequest `
-    -Uri "http://localhost" `
-    -UseBasicParsing
-`
-
-```
+- Install tools for asp.net builds
+    ```
+    winget install Microsoft.DotNet.SDK.10
+    ```
