@@ -28,6 +28,11 @@ The article uses the Shared network content
 
     ```
 
+
+    References:  
+
+    https://learn.microsoft.com/en-us/iis/web-hosting/configuring-servers-in-the-windows-web-platform/shared-configuration_211
+
 #### IIS-ARR
 - Rename computer
     ```
