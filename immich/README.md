@@ -22,7 +22,7 @@ kubectl apply -f immich-cluster.yaml
 ```
 ### Helm chart install
 ```
-helm install --create-namespace --namespace immich immich oci://ghcr.io/immich-app/immich-charts/immich -f immich-values.yaml
+helm install --create-namespace --namespace immich immich oci://ghcr.io/immich-app/immich-charts/immich --version 0.14.0 -f immich-values.yaml
 ```
 ### HPA
 ```
@@ -34,6 +34,21 @@ kubectl apply -f immich-hpa-server.yaml
 ```
 kubectl apply -f immich-httproute.yaml
 ```
+
+## Upgrade
+
+### 4.0.1
+Upgrade is required since 3.x and 4.x don't talk on mobile / server
+
+```
+helm upgrade immich `
+    oci://ghcr.io/immich-app/immich-charts/immich `
+    --version 0.14.0 `
+    --namespace immich `
+    -f immich-values.yaml
+```
+
+
 
 ## Migration / Import from immich-go.exe
 https://github.com/simulot/immich-go/blob/main/docs/examples.md#server-migration
