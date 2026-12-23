@@ -117,6 +117,21 @@
 - Turn on logging
 - Turn on container logging
 
+Special config for disks in K3s ``sudo nano /etc/datadog-agent/conf.d/disk.d/conf.yaml``
+
+```
+init_config:
+
+instances:
+  - use_mount: false
+    file_system_exclude:
+      - tmpfs$
+      - rootfs$
+      - autofs$
+    mount_point_exclude:
+      - ^/var/lib/kubelet/.*
+      - ^/run/k3s/.*
+```
 
 ### Laptop firmware updates (just in case)
 - Updates
@@ -125,8 +140,9 @@
     sudo fwupdmgr get-updates
     sudo fwupdmgr update
     ```
+
 ## K3s et al
-- Create a config.yaml file
+- Create a config.yaml file for install
     ```
     sudo mkdir -p /etc/rancher/k3s
     sudo nano /etc/rancher/k3s/config.yaml
@@ -186,4 +202,5 @@ helm install nfs-storage nfs-subdir-external-provisioner/nfs-subdir-external-pro
 ```
 
 ### CloudnativePG
-See Folder
+- See Folder
+- Run some tests
