@@ -1,10 +1,7 @@
 controllers:
   main:
-
     containers:
-    
       main:
-        
         image:
           tag: v4.0.1
         resources:
@@ -45,3 +42,11 @@ immich:
 
 valkey:
   enabled: true # Background jobs, Caching & Queue processing - recommended to enable
+
+machine-learning:
+  controllers:
+    main:
+      containers:
+        main:
+          env:
+            IMMICH_HOST: "0.0.0.0"

@@ -10,7 +10,7 @@ spec:
     namespace: traefik
     sectionName: http
   hostnames:
-  - pics.192.168.100.141.nip.io
+  - pics.192.168.100.50.nip.io
   rules:
   - matches:
     - path:
