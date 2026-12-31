@@ -4,21 +4,18 @@ metadata:
   name: immich-database
   namespace: immich
 spec:
-  instances: 2
+  instances: 1
 
-  storage:
-    size: 5Gi
-
-  imageName: ghcr.io/tensorchord/cloudnative-vectorchord:16.9-0.4.3
-  #Immich uses advanced vector search for features like face recognition and semantic search.
-  #Because of that, it requires PostgreSQL extensions that are not included in the default Postgres image.
+  # imageName: ghcr.io/immich-app/postgres:19-vectorchord1.5.0
+  imageName: ghcr.io/cloudnative-pg/postgresql:19.0-202612210809-standard-trixie
 
   postgresql:
     shared_preload_libraries:
-      - "vchord.so"
+      - vchord
+    extensions:
+      - name: vchord
+        image:
+          reference: ghcr.io/pgsty/cnpg/vchord:1.5.0-19
 
-  bootstrap:
-    initdb:
-      postInitApplicationSQL:
-        - CREATE EXTENSION vchord CASCADE;
-        - CREATE EXTENSION earthdistance CASCADE;
+  storage:
+    size: 5Gi

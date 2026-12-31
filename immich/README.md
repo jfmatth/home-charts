@@ -22,8 +22,11 @@ kubectl apply -f immich-cluster.yaml
 ```
 ### Helm chart install
 ```
-helm install --create-namespace --namespace immich immich oci://ghcr.io/immich-app/immich-charts/immich --version 0.14.0 -f immich-values.yaml
-```
+helm install immich `
+    oci://ghcr.io/immich-app/immich-charts/immich `
+    --version 0.14.0 `
+    --namespace immich `
+    -f immich-values.yaml```
 ### HPA
 ```
 kubectl apply -f immich-hpa-server.yaml
@@ -48,19 +51,31 @@ helm upgrade immich `
     -f immich-values.yaml
 ```
 
+## Migration to new cluster / PV
+The old and new clusters both have access to the same NFS server, but different paths.
 
+This will document the pices for migration to the new cluster 
+- Old Cluster = Talos 
+- New Cluster = K3s
 
-## Migration / Import from immich-go.exe
-https://github.com/simulot/immich-go/blob/main/docs/examples.md#server-migration
+The NFS share is on the laptop (192.168.100.50):
+- ``/mnt/juicefs/talos``
+- ``/mnt/juicefs/laptop``
 
-
-### Migration 
+### Create ``immich-library-pv.yaml``
+This is the path to the original PV that the old cluster had
 
 ```
-immich-go upload from-immich `
-  --from-server=https://photos.3756home.org `
-  --from-api-key=old-api-key `
-  --server=http://pics.192.168.100.141.nip.io `
-  --api-key=new-api-key `
-  --concurrent-tasks=1
+kubectl get pvc -n immich immich-library-pvc -o yaml | Select-String "volumeName"
 ```
+
+```
+kubectl get pv pvc-37da34c8-6d95-4c06-904d-953ee0bae088 -o yaml > immich-library-pv.yaml
+```
+
+Modify the immich-library-pv.yaml to be "clean" for the PVC to use
+
+The rest of the install can continue at cluster creation.
+
+
+**Other PG changes i have to document**
