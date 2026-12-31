@@ -10,13 +10,20 @@ kubernetes:
 
 talos:
   version: v1.14.6
-    
+
 ---
 kind: ControlPlane
 machineClass:
   name: home-control-planes
   size: unlimited
 patches:
+  - name: nodeport-range
+    inline:
+      apiVersion: v1alpha1
+      kind: KubeAPIServerConfig
+      extraArgs:
+        service-node-port-range: "20000-40000"
+
   - name: controlplane-vip
     inline:
       apiVersion: v1alpha1

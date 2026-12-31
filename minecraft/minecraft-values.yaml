@@ -460,7 +460,7 @@ persistence:
     Size: 5Gi
     accessModes:
       - ReadWriteOnce
-    # existingClaim: nil
+    existingClaim: datadir-minecraft-0
     ## specify a subpath in the volume where the data is. Useful when sharing volumes with other apps.
     # subPath: /path/to/dataDir
 
