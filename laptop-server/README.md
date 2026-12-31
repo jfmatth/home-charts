@@ -210,8 +210,10 @@ https://docs.k3s.io/networking/networking-services#gateway-api
 
     kubectl apply -f traefik-namespace.yaml
     helm install traefik traefik/traefik -f traefik-values.yaml -n traefik
-    kubectl apply -f traefik-gateway.yaml
     ```
+The Traefik gateway file is now managed by KRO, see the KRO folder for information.  Treafik install is still needed, but the gateway.yaml is managed differently now.
+
+
 
 ### Datadog for K8s
 - Update helm cache first
