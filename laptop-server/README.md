@@ -97,6 +97,35 @@
     sudo unattended-upgrades --dry-run --debug
     ```
 
+- Update netplan
+    ```
+    jfmatth@ubuntu-laptop:~$ sudo cat /etc/netplan/00-installer-config.yaml
+    [sudo: authenticate] Password:
+
+    # This is the network config written by 'subiquity'
+    network:
+    ethernets:
+        enp0s31f6:
+        dhcp4: false
+        dhcp6: false
+        addresses:
+            - 192.168.100.50/24
+            - 192.168.100.140/24
+        routes:
+            - to: default
+            via: 192.168.100.254
+        nameservers:
+            addresses:
+            - 192.168.100.254
+        match:
+            macaddress: 10:98:19:f5:fe:f3
+        set-name: enp0s31f6
+    wifis: {}
+    ```
+
+
+
+
 ### JuiceFS
 - Install  
     https://juicefs.com/docs/community/getting-started/installation/
