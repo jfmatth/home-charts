@@ -1,6 +1,7 @@
-# Run a laptop as my DC
+# Run a laptop as my DataCenter
 
 ## Ubuntu 26.04
+
 - Disable services I don't need
     ```
     sudo systemctl disable ModemManager.service multipathd.service wpa_supplicant.service --now
@@ -96,7 +97,36 @@
     sudo unattended-upgrades --dry-run --debug
     ```
 
-## JuiceFS
+- Update netplan
+    ```
+    jfmatth@ubuntu-laptop:~$ sudo cat /etc/netplan/00-installer-config.yaml
+    [sudo: authenticate] Password:
+
+    # This is the network config written by 'subiquity'
+    network:
+    ethernets:
+        enp0s31f6:
+        dhcp4: false
+        dhcp6: false
+        addresses:
+            - 192.168.100.50/24
+            - 192.168.100.140/24
+        routes:
+            - to: default
+            via: 192.168.100.254
+        nameservers:
+            addresses:
+            - 192.168.100.254
+        match:
+            macaddress: 10:98:19:f5:fe:f3
+        set-name: enp0s31f6
+    wifis: {}
+    ```
+
+
+
+
+### JuiceFS
 - Install  
     https://juicefs.com/docs/community/getting-started/installation/
     ```
@@ -111,16 +141,95 @@
 - Use juicefs fstab option instead of systemd stuff
 
 
-## Datadog install
+### Datadog install
 - See Datadog folder
 - Turn on logging
 - Turn on container logging
 
+Special config for disks in K3s ``sudo nano /etc/datadog-agent/conf.d/disk.d/conf.yaml``
 
-## Laptop firmware updates (just in case)
+```
+init_config:
+
+instances:
+  - use_mount: false
+    file_system_exclude:
+      - tmpfs$
+      - rootfs$
+      - autofs$
+    mount_point_exclude:
+      - ^/var/lib/kubelet/.*
+      - ^/run/k3s/.*
+```
+
+### Laptop firmware updates (just in case)
 - Updates
     ```
     sudo fwupdmgr refresh --force
     sudo fwupdmgr get-updates
     sudo fwupdmgr update
     ```
+
+## K3s et al
+- Create a config.yaml file for install
+    ```
+    sudo mkdir -p /etc/rancher/k3s
+    sudo nano /etc/rancher/k3s/config.yaml
+    ```
+    ```
+    disable:
+    - local-storage
+    - metrics-server
+    - traefik
+
+    write-kubeconfig-mode: "0644"
+    write-kubeconfig: "/home/jfmatth/.kube/config"
+
+    tls-san:
+    - "k8s.3756home.org"
+    ```
+
+- Install
+    ```
+    curl -sfL https://get.k3s.io | sh -
+    ```
+
+- Grab kubeconfig file from ``~/.kube/config``
+
+
+###  Traefik Gateway API (by k3s standards)
+https://docs.k3s.io/networking/networking-services#gateway-api
+
+- Gateway CRDs  
+    These should have been installed by K3s and will conflict with the normal install
+
+- Traefik helm chart
+    ```
+    helm repo add traefik https://traefik.github.io/charts
+    helm repo update
+
+    kubectl apply -f traefik-namespace.yaml
+    helm install traefik traefik/traefik -f traefik-values.yaml -n traefik
+    kubectl apply -f traefik-gateway.yaml
+    ```
+
+### Datadog for K8s
+- Update helm cache first
+```
+helm repo update
+```
+
+- Datadog Operator
+https://us5.datadoghq.com/fleet/install-agent/latest?platform=kubernetes
+
+
+### NFS Storage Class
+```
+helm repo add nfs-subdir-external-provisioner https://kubernetes-sigs.github.io/nfs-subdir-external-provisioner/
+helm repo update
+helm install nfs-storage nfs-subdir-external-provisioner/nfs-subdir-external-provisioner --namespace kube-system -f nfs.yaml
+```
+
+### CloudnativePG
+- See Folder
+- Run some tests
