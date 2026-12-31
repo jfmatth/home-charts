@@ -4,6 +4,7 @@ metadata:
   name: hugosites
 spec:
   schema:
+    scope: Namespaced
     apiVersion: v1alpha1
     kind: HugoSite
     spec:
@@ -106,7 +107,6 @@ spec:
                   port: 8080
 
     # HTTPS -> Nginx
-    # Always created
     - id: httpsRoute
       includeWhen:
         - ${schema.spec.redirectToHttps}
