@@ -1,0 +1,50 @@
+apiVersion: kro.run/v1alpha1
+kind: ResourceGraphDefinition
+metadata:
+  name: traefikgateways
+spec:
+  schema:
+    apiVersion: v1alpha1
+    kind: TraefikGateway
+    spec:
+      listeners: "[]object"
+
+  resources:
+    - id: gateway
+      template:
+        apiVersion: gateway.networking.k8s.io/v1
+        kind: Gateway
+        metadata:
+          name: traefik-gateway
+          namespace: traefik
+          annotations:
+            cert-manager.io/cluster-issuer: clusterissuer
+        spec:
+          gatewayClassName: traefik
+          listeners: ${[{
+            "name": "http",
+            "protocol": "HTTP",
+            "port": 80,
+            "allowedRoutes": {
+              "namespaces": {
+                "from": "All"
+              }
+            }
+          }] + schema.spec.listeners.map(l, {
+            "name": l.name,
+            "protocol": "HTTPS",
+            "port": 443,
+            "hostname": l.hostname,
+            "tls": {
+              "mode": "Terminate",
+              "certificateRefs": [{
+                "kind": "Secret",
+                "name": l.certificate
+              }]
+            },
+            "allowedRoutes": {
+              "namespaces": {
+                "from": "All"
+              }
+            }
+          })}

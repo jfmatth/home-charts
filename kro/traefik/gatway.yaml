@@ -1,0 +1,18 @@
+apiVersion: kro.run/v1alpha1
+kind: TraefikGateway
+metadata:
+  name: main-gateway
+  namespace: traefik
+spec:
+  listeners:
+    - name: immich-https
+      hostname: photos.3756home.org
+      certificate: immich-https
+
+    - name: edge-https
+      hostname: edge.3756home.org
+      certificate: edge-https
+
+    - name: justneverlift-https
+      hostname: justneverlift.3756home.org
+      certificate: justneverlift-https
