@@ -1,3 +1,6 @@
+#
+# This assumes the pods are running nginx on port 8080, i.e. Chainguard base image
+#
 apiVersion: kro.run/v1alpha1
 kind: ResourceGraphDefinition
 metadata:
