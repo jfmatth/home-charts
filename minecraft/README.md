@@ -33,3 +33,10 @@ helm install minecraft `
 
 ## gateway CRD notes
 As of 12/31/26, K3s now includes gateway CRD's as part of it's install.  The ``tcproute`` and other 'experimental' routes are now in the standard channel, so nothing special needs to be installed, just k3s and traefik.
+
+## Troubleshooting
+```
+uv init
+uv add mcstatus
+uv run mcstatus minecraft.3756home.org:25565 status
+```
