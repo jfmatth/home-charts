@@ -21,7 +21,7 @@ resources:
     memory: 1Gi
     cpu: 500m
   limits:
-    memory: 8Gi
+    memory: 16Gi
     cpu: 4
 
 lifecycle:
@@ -460,7 +460,7 @@ persistence:
     Size: 5Gi
     accessModes:
       - ReadWriteOnce
-    existingClaim: datadir-minecraft-0
+    # existingClaim: datadir-minecraft-0
     ## specify a subpath in the volume where the data is. Useful when sharing volumes with other apps.
     # subPath: /path/to/dataDir
 

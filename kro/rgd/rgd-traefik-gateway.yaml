@@ -8,7 +8,12 @@ spec:
     kind: TraefikGateway
     spec:
       listeners: "[]object"
-    scope: Cluster
+      tcpListeners: "[]tcpListener"
+
+    types:
+      tcpListener:
+        name: string | required=true
+        port: integer | required=true
   
   resources:
     - id: gateway
@@ -45,6 +50,15 @@ spec:
                   "name": l.certificate
                 }]
               },
+              "allowedRoutes": {
+                "namespaces": {
+                  "from": "All"
+                }
+              }
+            })+ schema.spec.tcpListeners.map(t, {
+              "name": t.name,
+              "protocol": "TCP",
+              "port": t.port,
               "allowedRoutes": {
                 "namespaces": {
                   "from": "All"

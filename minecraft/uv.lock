@@ -1,0 +1,45 @@
+version = 1
+revision = 5
+requires-python = ">=3.12"
+
+[[package]]
+name = "asyncio-dgram"
+version = "3.0.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/57/92/531067e931af346b13cab79ab9be2619b043e54d611f413809e71119e093/asyncio_dgram-3.0.0.tar.gz", hash = "sha256:bd0937807a44451d799573b32400702187fd0bba6136f7cf306e9327c0c20f3e", size = 26500, upload-time = "2026-01-21T19:40:18.547Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/af/a1/ad5d53a50d07b4da934c5ff7db8fc3cfd091660b0f78174499644c72523f/asyncio_dgram-3.0.0-py3-none-any.whl", hash = "sha256:a4113061e6a7fbeee928d49c56cb61b68ca4a2fbee37f7e97280bbc72323ba8e", size = 7092, upload-time = "2026-01-21T19:40:17.309Z" },
+]
+
+[[package]]
+name = "dnspython"
+version = "2.9.2"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/76/49/900383b471c645a3c397f47b3211d1fcecb3a540c98f683494cdf86b33de/dnspython-2.9.2.tar.gz", hash = "sha256:8d4d39a513e649d634004ce4d39ade2352efcea472a0247535a5c2d18a9d7ba9", size = 455484, upload-time = "2026-11-03T23:56:53.601Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/1e/0c/5346358b3a20275d256978c35203ddc2c8617f78c1b23795b79ba22ced6d/dnspython-2.9.2-py3-none-any.whl", hash = "sha256:af15f7d385a6ae2fb35a796fde2138004c8c42c7389090e2addc83e3b3340fd8", size = 360455, upload-time = "2026-11-03T23:56:52.088Z" },
+]
+
+[[package]]
+name = "mcstatus"
+version = "15.0.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "asyncio-dgram" },
+    { name = "dnspython" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/e5/65/1c3b60f018c01360ff75ba7b86c8788a9b4bdf23925fb6adf88eb800322d/mcstatus-15.0.2.tar.gz", hash = "sha256:4ce73e6b83e287dedf46cacb3439db74c84d6b15859643968deaa1c73dba7965", size = 181332, upload-time = "2026-12-29T18:08:30.783Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/b2/de/4348b85b84f1bb0c20cc476f349dfca5ad11317e2988420aa9030e547f52/mcstatus-15.0.2-py3-none-any.whl", hash = "sha256:7cf0ee4066203e02af7be5569931b246802a9eeb453919bd771fe02c7e69fcdb", size = 69037, upload-time = "2026-12-29T18:08:29.474Z" },
+]
+
+[[package]]
+name = "minecraft"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "mcstatus" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "mcstatus", specifier = ">=15.0.2" }]

@@ -12,3 +12,7 @@ spec:
     - name: justneverlift-https
       hostname: justneverlift.com
       certificate: justneverlift-https
+
+  tcpListeners:
+    - name: mc-router
+      port: 25565
