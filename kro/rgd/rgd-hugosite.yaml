@@ -12,6 +12,7 @@ spec:
     kind: HugoSite
     spec:
       image: string | required=true
+      tag: string | required=true
       hostname: string | required=true
       replicas: integer | default=1
       redirectToHttps: boolean | default=true
@@ -37,7 +38,7 @@ spec:
             spec:
               containers:
                 - name: nginx
-                  image: ${schema.spec.image}
+                  image: ${schema.spec.image + ':' + schema.spec.tag}
                   ports:
                     - name: http
                       containerPort: 8080
