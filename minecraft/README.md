@@ -3,13 +3,6 @@
 https://github.com/itzg/minecraft-server-charts
 
 
-## Talos configs
-
-### Setup in Traefik in Talos
-Need to enable the experimental channel in Traefik, which should be done when installing Traefik helm chart
-https://doc.traefik.io/traefik/reference/routing-configuration/kubernetes/gateway-api/#tcp
-
-
 ## ITZG Charts for Minecraft
 DAMM, this guy makes everything!
 ```
@@ -28,6 +21,8 @@ k apply -f minecraft-tcproute.yaml
 ```
 
 ### Minecraft server #1
+https://github.com/itzg/minecraft-server-charts/tree/master/charts/minecraft
+
 ```
 helm install minecraft `
   --set minecraftServer.eula=true `
@@ -36,17 +31,5 @@ helm install minecraft `
   itzg/minecraft
 ```
 
-## Unifi port / hairpin changes
-
-### DNS record (Amazon S3)
-```
-minecraft.3756home.org -> edge.3756home.org
-```
-
-
-
-# References
-
-https://deepwiki.com/itzg/mc-router/8.2-kubernetes-deployment#debug-logging
-
-https://help.uisp.com/hc/en-us/articles/22591184776983-EdgeRouter-Hairpin-NAT
+## gateway CRD notes
+As of 12/31/26, K3s now includes gateway CRD's as part of it's install.  The ``tcproute`` and other 'experimental' routes are now in the standard channel, so nothing special needs to be installed, just k3s and traefik.
