@@ -7,4 +7,4 @@ kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubuse
 ```
 
 ## Applications
-See justneverlift.com for example.
+See justneverlift.com for example.  Uses the KRO setup I build earlier.
