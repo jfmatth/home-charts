@@ -1,0 +1,12 @@
+This file was moved to justneverlift/website.yaml file
+
+# apiVersion: kro.run/v1alpha1
+# kind: HugoSite
+# metadata:
+#   name: justneverlift
+#   namespace: websites
+# spec:
+#   image: ghcr.io/jfmatth/justneverlift:v2026.04.04-1
+#   hostname: justneverlift.com
+#   replicas: 1
+#   redirectToHttps: true

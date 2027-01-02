@@ -13,6 +13,11 @@ spec:
       hostname: justneverlift.com
       certificate: justneverlift-https
 
+    - name: matthewmechanical-https
+      hostname: matthewmechanical.com
+      certificate: matthewmechanical-https
+
+
   tcpListeners:
     - name: mc-router
       port: 25565
